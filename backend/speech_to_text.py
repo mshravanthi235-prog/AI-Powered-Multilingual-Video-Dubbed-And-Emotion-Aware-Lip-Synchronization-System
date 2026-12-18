@@ -1,14 +1,19 @@
-"""
-Speech-to-text module.
+import whisper
 
-Planned production implementation:
-- Extract audio with FFmpeg.
-- Run Whisper locally.
-- Return transcript and detected source language.
-"""
+
+# Load Whisper model once when the application starts
+model = whisper.load_model("base")
+
 
 def transcribe_audio(video_path):
-    # TODO: connect Whisper model here.
-    # Example expected output:
-    # "Welcome to our project."
-    return "Demo transcript: Welcome to our project."
+    """
+    Convert the speech in a video into text.
+    Whisper automatically detects the spoken language.
+    """
+
+    result = model.transcribe(video_path)
+
+    text = result["text"].strip()
+    language = result.get("language", "unknown")
+
+    return text, language
