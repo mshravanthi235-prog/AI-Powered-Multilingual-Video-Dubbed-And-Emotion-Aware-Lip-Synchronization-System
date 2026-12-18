@@ -1,26 +1,160 @@
 {% extends "base.html" %}
-{% block title %}Result{% endblock %}
-{% block content %}
-<div class="container">
-    <div class="result-card">
-        <p class="tag">PROCESSING COMPLETED</p>
-        <h1>Your Dubbed Video</h1>
 
-        <div class="result-info">
-            <p><strong>Target Language:</strong> {{ language }}</p>
-            <p><strong>Detected Emotion:</strong> {{ result.emotion }}</p>
-            <p><strong>Translated Text:</strong> {{ result.translated_text }}</p>
+{% block title %}Dubbing Result{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- ================= RESULT HEADER ================= -->
+
+    <div class="result-header">
+
+        <p class="tag">AI PROCESSING COMPLETED ✓</p>
+
+        <h1>Your Dubbed Video Is Ready 🎬</h1>
+
+        <p>
+            Your video has been translated, voice generated,
+            and lip-synchronized successfully.
+        </p>
+
+    </div>
+
+
+    <!-- ================= RESULT CARD ================= -->
+
+    <div class="result-card">
+
+
+        <!-- VIDEO -->
+
+        <div class="result-video-section">
+
+            <div class="result-section-title">
+
+                <span>FINAL OUTPUT</span>
+
+                <h2>AI Lip-Synced Video</h2>
+
+            </div>
+
+
+            <video controls class="video-player">
+
+                <source
+                    src="{{ url_for('output_file', filename=output_file) }}"
+                    type="video/mp4"
+                >
+
+                Your browser does not support video playback.
+
+            </video>
+
         </div>
 
-        <video controls class="video-player">
-            <source src="{{ url_for('output_file', filename=output_file) }}">
-            Your browser does not support video playback.
-        </video>
 
-        <a class="btn" href="{{ url_for('output_file', filename=output_file) }}" download>
-            Download Final Video
-        </a>
-        <a class="btn secondary" href="{{ url_for('dashboard') }}">Process Another Video</a>
+        <!-- ================= DETAILS ================= -->
+
+        <div class="result-details">
+
+            <div class="result-section-title">
+
+                <span>AI ANALYSIS</span>
+
+                <h2>Processing Details</h2>
+
+            </div>
+
+
+            <div class="result-info-grid">
+
+
+                <!-- LANGUAGE -->
+
+                <div class="result-info-box">
+
+                    <div class="result-info-icon">
+                        🌐
+                    </div>
+
+                    <div>
+
+                        <small>Target Language</small>
+
+                        <strong>
+                            {{ language }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMOTION -->
+
+                <div class="result-info-box">
+
+                    <div class="result-info-icon">
+                        😊
+                    </div>
+
+                    <div>
+
+                        <small>Detected Emotion</small>
+
+                        <strong>
+                            {{ result.emotion }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TRANSLATED TEXT -->
+
+            <div class="translation-box">
+
+                <small>TRANSLATED SPEECH</small>
+
+                <p>
+                    {{ result.translated_text }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ACTION BUTTONS ================= -->
+
+        <div class="result-actions">
+
+            <a
+                class="btn download-btn"
+                href="{{ url_for('output_file', filename=output_file) }}"
+                download
+            >
+                ⬇ Download Final Video
+            </a>
+
+
+            <a
+                class="btn secondary"
+                href="{{ url_for('dashboard') }}"
+            >
+                🎥 Process Another Video
+            </a>
+
+        </div>
+
+
     </div>
+
 </div>
+
 {% endblock %}
