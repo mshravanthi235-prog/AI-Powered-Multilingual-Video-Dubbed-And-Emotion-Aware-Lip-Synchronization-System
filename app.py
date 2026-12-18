@@ -5,7 +5,9 @@ from pathlib import Path
 import sqlite3
 from datetime import datetime
 
-from backend.video_processing import process_video
+def process_video(*args, **kwargs):
+    from backend.video_processing import process_video as run_processing
+    return run_processing(*args, **kwargs)
 
 app = Flask(__name__)
 app.secret_key = "change-this-secret-key"
