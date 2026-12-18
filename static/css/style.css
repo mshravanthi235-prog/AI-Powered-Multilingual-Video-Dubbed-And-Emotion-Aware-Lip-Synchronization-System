@@ -1,97 +1,242 @@
+/* =========================================================
+   AI VIDEO DUBBING SYSTEM
+   Professional Dark AI Theme
+   ========================================================= */
+
 :root {
-    --bg: #f5f7fb;
-    --text: #172033;
-    --muted: #667085;
-    --card: #ffffff;
-    --accent: #4f46e5;
-    --border: #e4e7ec;
+    --bg: #07080c;
+    --bg-soft: #0b0d12;
+    --navbar: #0a0b10;
+
+    --card: #11141b;
+    --card-hover: #171a23;
+
+    --text: #f5f7ff;
+    --muted: #9aa3b2;
+
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --accent-dark: #4f46e5;
+
+    --border: #252a36;
+    --border-light: #303646;
+
+    --success: #22c55e;
+    --error: #ef4444;
+
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
 }
 
-* { box-sizing: border-box; }
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
+    background:
+        radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.05), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
     color: var(--text);
 }
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
 
 .navbar {
     height: 70px;
     padding: 0 7%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: white;
+
+    background: rgba(10, 11, 16, 0.96);
     border-bottom: 1px solid var(--border);
+
+    position: relative;
+    z-index: 10;
 }
 
 .navbar a {
-    color: var(--text);
+    color: #dfe3ec;
     text-decoration: none;
     margin-left: 22px;
+    transition: color 0.25s ease;
+}
+
+.navbar a:hover {
+    color: var(--accent-light);
 }
 
 .brand {
     font-weight: 800;
     font-size: 20px;
     margin-left: 0 !important;
+    color: #ffffff !important;
 }
+
+
+/* =========================================================
+   HERO / HOME PAGE
+   ========================================================= */
 
 .hero {
     min-height: calc(100vh - 70px);
+
     display: flex;
     align-items: center;
+
     padding: 7%;
-    background: linear-gradient(135deg, #eef2ff, #ffffff);
+
+    background:
+        radial-gradient(circle at 75% 30%, rgba(99, 102, 241, 0.16), transparent 35%),
+        linear-gradient(135deg, #08090d, #0d1017);
 }
 
-.hero > div { max-width: 850px; }
+.hero > div {
+    max-width: 850px;
+}
 
-h1 { font-size: 42px; line-height: 1.1; margin: 10px 0 18px; }
-h2 { margin-top: 0; }
+h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 10px 0 18px;
+    letter-spacing: -1px;
+}
 
-p { color: var(--muted); line-height: 1.6; }
+h2 {
+    margin-top: 0;
+}
 
 .tag {
-    color: var(--accent);
+    color: var(--accent-light);
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.8px;
     font-size: 13px;
 }
 
-.buttons { margin-top: 28px; }
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.buttons {
+    margin-top: 28px;
+}
 
 .btn {
     display: inline-block;
-    border: 0;
+
+    border: 1px solid transparent;
     border-radius: 10px;
-    background: var(--accent);
+
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-dark)
+    );
+
     color: white !important;
+
     padding: 13px 22px;
+
     text-decoration: none;
     cursor: pointer;
+
     font-weight: 700;
+
     margin: 8px 8px 8px 0;
+
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(79, 70, 229, 0.38);
 }
 
 .btn.secondary {
-    background: white;
-    color: var(--text) !important;
-    border: 1px solid var(--border);
+    background: #151821;
+    color: #e5e7eb !important;
+    border: 1px solid var(--border-light);
+    box-shadow: none;
 }
+
+.btn.secondary:hover {
+    background: #1b1f2a;
+    border-color: var(--accent);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
 
 .container {
     width: min(1100px, 90%);
     margin: 45px auto;
 }
 
-.auth-card, .card, .result-card, .pipeline {
-    background: var(--card);
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.auth-card,
+.card,
+.result-card,
+.pipeline {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.025),
+            rgba(255, 255, 255, 0.01)
+        ),
+        var(--card);
+
     border: 1px solid var(--border);
     border-radius: 18px;
+
     padding: 30px;
-    box-shadow: 0 8px 30px rgba(16,24,40,.06);
+
+    box-shadow: var(--shadow);
 }
 
 .auth-card {
@@ -99,68 +244,372 @@ p { color: var(--muted); line-height: 1.6; }
     margin: 70px auto;
 }
 
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
 form {
     display: grid;
     gap: 10px;
 }
 
 label {
+    color: #e5e7eb;
     font-weight: 700;
     margin-top: 12px;
 }
 
-input, select {
+input,
+select {
     width: 100%;
+
     padding: 13px;
-    border: 1px solid var(--border);
+
+    border: 1px solid var(--border-light);
     border-radius: 9px;
+
     font-size: 15px;
-    background: white;
+
+    background: #0b0d12;
+    color: #f5f7ff;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-form .btn { margin-top: 18px; }
+input::placeholder {
+    color: #687080;
+}
 
-.pipeline { margin-top: 28px; }
+input:focus,
+select:focus {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+select option {
+    background: #11141b;
+    color: white;
+}
+
+form .btn {
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   DASHBOARD UPLOAD AREA
+   ========================================================= */
+
+.upload-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent),
+        var(--accent-light),
+        transparent
+    );
+}
+
+.upload-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.upload-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+
+    color: var(--accent-light);
+
+    font-size: 24px;
+}
+
+.upload-box {
+    padding: 30px;
+
+    margin: 10px 0 20px;
+
+    border: 1px dashed #3b4252;
+    border-radius: 14px;
+
+    text-align: center;
+
+    background: #0b0d12;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.upload-box:hover {
+    border-color: var(--accent);
+    background: #0e1118;
+}
+
+.upload-box p {
+    margin: 8px 0 4px;
+}
+
+.upload-box span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.upload-box-icon {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   START BUTTON
+   ========================================================= */
+
+.start-btn {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #4f46e5
+    );
+}
+
+.start-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #818cf8,
+        #6366f1
+    );
+}
+
+
+/* =========================================================
+   PIPELINE
+   ========================================================= */
+
+.pipeline {
+    margin-top: 28px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.pipeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(99, 102, 241, 0.7),
+        transparent
+    );
+}
+
+.pipeline-heading {
+    margin-bottom: 22px;
+}
 
 .pipeline-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
 }
 
-.pipeline-grid div {
-    padding: 20px;
+.pipeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+    width: 100%;
+    padding: 14px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    font-size: 25px;
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.025),
+            transparent
+        ),
+        #0c0f15;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.pipeline-grid b, .pipeline-grid span {
+.pipeline-step:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(99, 102, 241, 0.55);
+
+    background: #11151e;
+}
+
+.pipeline-step b {
     display: block;
+
+    color: #f1f5f9;
+
+    font-size: 15px;
+
+    margin-top: 8px;
 }
 
-.pipeline-grid b { font-size: 15px; margin-top: 8px; }
-.pipeline-grid span { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.pipeline-step span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 4px;
+}
+
+.step-icon {
+    color: var(--accent-light);
+}
+
+
+/* =========================================================
+   PIPELINE ARROWS
+   ========================================================= */
+
+.pipeline-arrow {
+    width: 18px;
+    flex: 0 0 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #667085;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   PROCESSING ANIMATION
+   ========================================================= */
+
+.pipeline-step.processing-active {
+    border: 2px solid var(--accent);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(99, 102, 241, 0.16),
+            rgba(99, 102, 241, 0.04)
+        ),
+        #111522;
+
+    transform: scale(1.04);
+
+    box-shadow:
+        0 0 25px rgba(99, 102, 241, 0.28),
+        inset 0 0 20px rgba(99, 102, 241, 0.04);
+
+    transition:
+        all 0.4s ease;
+}
+
+
+/* =========================================================
+   VIDEO PLAYER
+   ========================================================= */
 
 .video-player {
     width: 100%;
+
     max-height: 550px;
+
     margin: 20px 0;
-    border-radius: 12px;
-    background: #111;
+
+    border-radius: 14px;
+
+    background: #050609;
+
+    border: 1px solid var(--border);
 }
 
+
+/* =========================================================
+   RESULT INFORMATION
+   ========================================================= */
+
 .result-info {
-    padding: 15px;
+    padding: 18px;
+
     border: 1px solid var(--border);
+
     border-radius: 12px;
+
     margin: 20px 0;
+
+    background: #0c0f15;
 }
+
+.result-info strong {
+    color: #f5f7ff;
+}
+
+
+/* =========================================================
+   TABLE / HISTORY
+   ========================================================= */
 
 .table-wrap {
     overflow-x: auto;
-    background: white;
+
+    background: #11141b;
+
     border-radius: 15px;
+
     border: 1px solid var(--border);
 }
 
@@ -169,30 +618,564 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     text-align: left;
+
     padding: 15px;
+
     border-bottom: 1px solid var(--border);
 }
 
+th {
+    color: #e5e7eb;
+
+    background: #0d1016;
+
+    font-size: 14px;
+}
+
+td {
+    color: #b8c0cd;
+}
+
+tr:hover td {
+    background: rgba(99, 102, 241, 0.035);
+}
+
+
+/* =========================================================
+   FLASH MESSAGES
+   ========================================================= */
+
 .messages {
     width: min(1100px, 90%);
+
     margin: 20px auto 0;
 }
 
 .message {
     padding: 13px 16px;
+
     border-radius: 10px;
+
     margin-bottom: 10px;
-    background: white;
+
+    background: #11141b;
+
     border: 1px solid var(--border);
+
+    color: #e5e7eb;
 }
 
-.message.error { border-left: 4px solid #dc2626; }
-.message.success { border-left: 4px solid #16a34a; }
+.message p {
+    margin: 0;
+}
+
+.message.error {
+    border-left: 4px solid var(--error);
+}
+
+.message.success {
+    border-left: 4px solid var(--success);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #292e3a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3b4252;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pipeline-step {
+        width: 100%;
+    }
+}
+
 
 @media (max-width: 700px) {
-    h1 { font-size: 32px; }
-    .pipeline-grid { grid-template-columns: 1fr; }
-    .navbar { padding: 0 4%; }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .navbar a {
+        margin-left: 10px;
+        font-size: 14px;
+    }
+
+    .pipeline-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pipeline-arrow {
+        display: none;
+    }
+
+    .pipeline-step {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .card,
+    .auth-card,
+    .result-card,
+    .pipeline {
+        padding: 22px;
+    }
+
+    .upload-heading {
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 10% 6%;
+    }
+}
+/* 3D AI Pipeline Image */
+.pipeline-visual {
+    width: 100%;
+    margin: 30px auto 40px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.pipeline-visual img {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+    border-radius: 24px;
+    object-fit: contain;
+}
+/* =========================================================
+   RESULT PAGE
+   ========================================================= */
+
+.result-header {
+    text-align: center;
+    margin: 45px auto 30px;
+    max-width: 850px;
+}
+
+.result-header .tag {
+    margin-bottom: 12px;
+}
+
+.result-header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.result-header p:last-child {
+    color: #9ca3af;
+    font-size: 16px;
+}
+
+
+/* ================= RESULT CARD ================= */
+
+.result-card {
+    max-width: 1050px;
+    margin: 0 auto 60px;
+    padding: 32px;
+    background: #11141b;
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ================= VIDEO ================= */
+
+.result-video-section {
+    margin-bottom: 35px;
+}
+
+.result-section-title {
+    margin-bottom: 18px;
+}
+
+.result-section-title span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #818cf8;
+}
+
+.result-section-title h2 {
+    margin: 6px 0 0;
+    font-size: 24px;
+}
+
+.video-player {
+    width: 100%;
+    max-height: 560px;
+    display: block;
+    background: #050609;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ================= AI DETAILS ================= */
+
+.result-details {
+    margin-top: 10px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.result-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.result-info-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #0b0e14;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+}
+
+.result-info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(99, 102, 241, 0.12);
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.result-info-box small {
+    display: block;
+    color: #8b92a1;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.result-info-box strong {
+    display: block;
+    font-size: 17px;
+    color: #f3f4f6;
+    text-transform: capitalize;
+}
+
+
+/* ================= TRANSLATION ================= */
+
+.translation-box {
+    margin-top: 18px;
+    padding: 22px;
+    background: #0b0e14;
+    border-radius: 16px;
+    border-left: 3px solid #6366f1;
+}
+
+.translation-box small {
+    color: #818cf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.translation-box p {
+    margin: 12px 0 0;
+    color: #d1d5db;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+
+/* ================= ACTION BUTTONS ================= */
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.result-actions .btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .result-header h1 {
+        font-size: 30px;
+    }
+
+    .result-card {
+        padding: 20px;
+    }
+
+    .result-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+}
+/* ==========================================
+   ACTIVE VIDEO PROCESSING CARD
+   ========================================== */
+
+.active-processing-card {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 38px;
+    text-align: center;
+    background: linear-gradient(145deg, #11141b, #0b0e14);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.active-processing-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+    animation: activeProcessingPulse 2s ease-in-out infinite;
+}
+
+.active-processing-card h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.active-processing-description {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #9ca3af;
+    line-height: 1.7;
+}
+
+.active-video-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+}
+
+.active-video-detail {
+    padding: 18px;
+    background: #080b11;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.active-video-detail:first-child {
+    grid-column: 1 / -1;
+}
+
+.active-video-detail span {
+    display: block;
+    margin-bottom: 9px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.active-video-detail strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #f3f4f6;
+}
+
+.processing-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 16px;
+    background: rgba(99, 102, 241, 0.08);
+    border-radius: 12px;
+    color: #c7d2fe;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.processing-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    background: #818cf8;
+    border-radius: 50%;
+    animation: activeProcessingPulse 1.5s infinite;
+}
+
+.active-processing-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.active-processing-actions .btn {
+    text-decoration: none;
+}
+
+@keyframes activeProcessingPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.55;
+        transform: scale(1.08);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .active-processing-card {
+        padding: 22px;
+    }
+
+    .active-processing-card h2 {
+        font-size: 23px;
+    }
+
+    .active-video-details {
+        grid-template-columns: 1fr;
+    }
+
+    .active-video-detail:first-child {
+        grid-column: auto;
+    }
+
+    .active-processing-actions {
+        flex-direction: column;
+    }
+
+    .active-processing-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* ==========================================
+   ANIMATED HIGHLIGHTS FOR THE 3D AI PIPELINE
+   ========================================== */
+
+.animated-pipeline {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.animated-pipeline > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pipeline-highlights {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    pointer-events: none;
+}
+
+.image-highlight {
+    margin: 4px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.image-highlight.active {
+    border-color: #00f5ff;
+    background: rgba(0, 245, 255, 0.20);
+    box-shadow: inset 0 0 18px rgba(0, 245, 255, 0.25);
+}
+/* =========================================
+   FIX: CENTER PIPELINE STAGE NUMBERS
+========================================= */
+
+.pipeline-step .stage-indicator {
+    display: flex !important;
+    flex: 0 0 34px !important;
+
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 50% !important;
+
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+
+    box-sizing: border-box !important;
+}
+
+.pipeline-step .stage-content {
+    flex: 1 1 auto;
+    min-width: 0;
 }
