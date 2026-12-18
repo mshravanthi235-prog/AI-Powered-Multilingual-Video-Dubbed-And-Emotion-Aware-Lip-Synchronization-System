@@ -1,15 +1,12 @@
-import whisper
-
-
-# Load Whisper model once when the application starts
-model = whisper.load_model("tiny")
-
+model = None
 
 def transcribe_audio(video_path):
-    """
-    Convert the speech in a video into text.
-    Whisper automatically detects the spoken language.
-    """
+    global model
+
+    import whisper
+
+    if model is None:
+        model = whisper.load_model("tiny", device="cpu")
 
     result = model.transcribe(video_path)
 
