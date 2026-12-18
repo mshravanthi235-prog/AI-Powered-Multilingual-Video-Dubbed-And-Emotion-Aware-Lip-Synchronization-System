@@ -1,46 +1,684 @@
 {% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+
+{% block title %}AI Video Dubbing Dashboard{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div class="dashboard-header">
-        <div>
-            <p class="tag">DASHBOARD</p>
-            <h1>Welcome, {{ name }} 👋</h1>
-            <p>Upload your video and create a multilingual dubbed version.</p>
+<div class="dashboard-container">
+
+    <!-- PAGE HEADER -->
+    <header class="dashboard-header">
+        <span class="dashboard-tag">AI DUBBING STUDIO</span>
+        <h1>AI Video Dubbing Dashboard</h1>
+        <p>
+            Translate your video and generate emotion-aware speech
+            with synchronized lip movements.
+        </p>
+    </header>
+
+    <!-- UPLOAD AND PROGRESS -->
+    <div class="dashboard-grid">
+
+        <!-- VIDEO UPLOAD CARD -->
+        <section class="dashboard-card upload-card">
+            <div class="card-heading">
+                <span class="heading-icon">🎬</span>
+                <div>
+                    <h2>Upload Your Video</h2>
+                    <p>Select a video and choose the language for dubbing.</p>
+                </div>
+            </div>
+
+            <form
+                id="processForm"
+                action="{{ url_for('process') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <div class="form-group">
+                    <label for="video">Video file</label>
+
+                    <input
+                        type="file"
+                        id="video"
+                        name="video"
+                        accept="video/*"
+                        required
+                    >
+
+                    <p id="selectedFile" class="field-help">
+                        No video selected.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Target language</label>
+
+                    <select id="language" name="language" required>
+                        <option value="">Choose a language</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Marathi">Marathi</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="processButton">
+                    <span>Start Video Dubbing</span>
+                    <span aria-hidden="true"> →</span>
+                </button>
+
+            </form>
+
+            <div
+                id="errorMessage"
+                class="pipeline-message"
+                role="alert"
+                hidden
+            ></div>
+        </section>
+
+        <!-- LIVE PIPELINE PROGRESS CARD -->
+        <section class="dashboard-card progress-card">
+
+            <div class="card-heading">
+                <span class="heading-icon">⚙️</span>
+                <div>
+                    <h2>Live Pipeline Progress</h2>
+                    <p>Track each stage of your video processing.</p>
+                </div>
+            </div>
+
+            <p id="pipelineStatus" class="pipeline-status" aria-live="polite">
+                Upload a video to begin processing.
+            </p>
+
+            <!-- OVERALL PROGRESS -->
+            <div
+                class="pipeline-progress-track"
+                role="progressbar"
+                aria-label="Overall video processing progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="progressTrack"
+            >
+                <div id="overallProgressBar" class="pipeline-progress-bar"></div>
+            </div>
+
+            <p id="overallProgressText" class="progress-caption">
+                0% completed
+            </p>
+
+            <!-- SIX REAL PIPELINE STAGES -->
+            <div id="pipelineSteps" class="pipeline-grid">
+
+                <div class="pipeline-step" data-stage-key="transcription">
+                    <span class="stage-indicator">1</span>
+                    <div class="stage-content">
+                        <h3>Speech-to-Text</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-step" data-stage-key="translation">
+                    <span class="stage-indicator">2</span>
+                    <div class="stage-content">
+                        <h3>Translation</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-step" data-stage-key="emotion">
+                    <span class="stage-indicator">3</span>
+                    <div class="stage-content">
+                        <h3>Emotion Detection</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-step" data-stage-key="speech">
+                    <span class="stage-indicator">4</span>
+                    <div class="stage-content">
+                        <h3>Speech Generation</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-step" data-stage-key="lip_sync">
+                    <span class="stage-indicator">5</span>
+                    <div class="stage-content">
+                        <h3>Lip Synchronization</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-step" data-stage-key="final_video">
+                    <span class="stage-indicator">6</span>
+                    <div class="stage-content">
+                        <h3>Final Video Verification</h3>
+                        <p class="stage-status">Waiting</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FINAL RESULT LINK -->
+            <div id="resultLinkContainer" class="result-link-container" hidden>
+                <a id="resultLink" href="#" class="button-link">
+                    View Dubbed Video →
+                </a>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- WORKFLOW INFORMATION -->
+    <section class="dashboard-card workflow-card">
+        <div class="card-heading">
+            <span class="heading-icon">🔄</span>
+            <div>
+                <h2>How the Pipeline Works</h2>
+                <p>
+                    Each stage updates when the corresponding processing
+                    step reports its status.
+                </p>
+            </div>
         </div>
-    </div>
 
-    <div class="card">
-        <form action="{{ url_for('process') }}" method="POST" enctype="multipart/form-data" id="processForm">
-            <label>Upload Video</label>
-            <input type="file" name="video" accept="video/*" required>
+        <ol class="workflow-list">
+            <li>
+                <strong>Speech recognition</strong>
+                <span>Extract and transcribe the original audio using Whisper.</span>
+            </li>
+            <li>
+                <strong>Language translation</strong>
+                <span>Translate the transcript into the selected language.</span>
+            </li>
+            <li>
+                <strong>Emotion detection</strong>
+                <span>Analyze the emotion expressed in the original transcript.</span>
+            </li>
+            <li>
+                <strong>Speech generation</strong>
+                <span>Generate dubbed speech with emotion-aware voice settings.</span>
+            </li>
+            <li>
+                <strong>Lip synchronization</strong>
+                <span>Synchronize the speaker's lip movements with the generated audio.</span>
+            </li>
+            <li>
+                <strong>Final verification</strong>
+                <span>Verify and save the processed video.</span>
+            </li>
+        </ol>
+    </section>
 
-            <label>Target Language</label>
-            <select name="language" required>
-                <option value="Hindi">Hindi</option>
-                <option value="Kannada">Kannada</option>
-                <option value="Telugu">Telugu</option>
-                <option value="Tamil">Tamil</option>
-                <option value="English">English</option>
-                <option value="Malayalam">Malayalam</option>
-                <option value="Bengali">Bengali</option>
-                <option value="Marathi">Marathi</option>
-            </select>
-
-            <button class="btn" type="submit" id="processButton">Start Dubbing</button>
-        </form>
-    </div>
-
-    <div class="pipeline">
-        <h2>AI Processing Pipeline</h2>
-        <div class="pipeline-grid">
-            <div>🎥<b>Video Upload</b><span>Input video</span></div>
-            <div>🗣️<b>Speech-to-Text</b><span>Extract speech</span></div>
-            <div>🌐<b>Translation</b><span>Target language</span></div>
-            <div>😊<b>Emotion</b><span>Detect emotion</span></div>
-            <div>🔊<b>Voice</b><span>Generate speech</span></div>
-            <div>👄<b>Lip Sync</b><span>Synchronize video</span></div>
-        </div>
-    </div>
 </div>
+
+<style>
+/* =========================================
+   DASHBOARD BASE
+========================================= */
+
+.dashboard-container {
+    width: min(1180px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+    box-sizing: border-box;
+    color: #e5e7eb;
+}
+
+.dashboard-container *,
+.dashboard-container *::before,
+.dashboard-container *::after {
+    box-sizing: border-box;
+}
+
+.dashboard-header {
+    margin-bottom: 28px;
+}
+
+.dashboard-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 12px;
+    color: #f9fafb;
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-header > p {
+    max-width: 720px;
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   MAIN TWO-COLUMN LAYOUT
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: 24px;
+    margin: 0 0 24px;
+    border: 1px solid #374151;
+    border-radius: 16px;
+    background: #1f2937;
+    color: #f3f4f6;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.dashboard-card h2 {
+    margin: 0 0 7px;
+    color: #f9fafb;
+    font-size: 20px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card p {
+    line-height: 1.6;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.card-heading > div {
+    min-width: 0;
+}
+
+.card-heading p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.heading-icon {
+    display: flex;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #263d5c;
+    font-size: 20px;
+}
+
+/* =========================================
+   UPLOAD FORM
+========================================= */
+
+.form-group {
+    min-width: 0;
+    margin: 22px 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #f3f4f6;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input[type="file"],
+.form-group select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px;
+    border: 1px solid #4b5563;
+    border-radius: 9px;
+    background: #111827;
+    color: #f9fafb;
+    font: inherit;
+}
+
+.form-group input[type="file"] {
+    font-size: 13px;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: #374151;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+#processButton:focus-visible,
+.button-link:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.field-help {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#processButton {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#processButton:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+#processButton:disabled {
+    cursor: wait;
+    opacity: 0.7;
+    transform: none;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.pipeline-status {
+    min-height: 24px;
+    margin: 0 0 12px;
+    color: #e5e7eb;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.pipeline-progress-track {
+    width: 100%;
+    height: 11px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #374151;
+}
+
+.pipeline-progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    transition: width 0.3s ease;
+}
+
+.progress-caption {
+    margin: 9px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* =========================================
+   PIPELINE STAGE CARDS
+========================================= */
+
+.pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.pipeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    min-height: 92px;
+    padding: 14px 12px;
+    border: 1px solid #4b5563;
+    border-radius: 11px;
+    background: #111827;
+    color: #f3f4f6;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.stage-indicator {
+    display: flex;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #374151;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.stage-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pipeline-step h3 {
+    margin: 2px 0 7px;
+    color: #f9fafb;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.pipeline-step .stage-status {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Active stage */
+
+.pipeline-step.stage-active {
+    border-color: #60a5fa;
+    background: #172b45;
+}
+
+.pipeline-step.stage-active .stage-indicator {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Completed stage */
+
+.pipeline-step.stage-completed {
+    border-color: #34d399;
+    background: #123329;
+}
+
+.pipeline-step.stage-completed .stage-indicator {
+    background: #059669;
+    color: #ffffff;
+}
+
+/* Failed stage */
+
+.pipeline-step.stage-failed {
+    border-color: #f87171;
+    background: #451a1a;
+}
+
+.pipeline-step.stage-failed .stage-indicator {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* =========================================
+   ERROR AND RESULT LINKS
+========================================= */
+
+.pipeline-message {
+    margin-top: 16px;
+    padding: 13px;
+    border: 1px solid #f87171;
+    border-radius: 9px;
+    background: #451a1a;
+    color: #fecaca;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.result-link-container {
+    margin-top: 22px;
+}
+
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 12px 17px;
+    border-radius: 9px;
+    background: #059669;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.button-link:hover {
+    background: #047857;
+}
+
+/* =========================================
+   WORKFLOW SECTION
+========================================= */
+
+.workflow-card {
+    margin-top: 24px;
+}
+
+.workflow-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 24px 0 0;
+    padding-left: 26px;
+}
+
+.workflow-list li {
+    padding-left: 5px;
+    color: #f3f4f6;
+    line-height: 1.5;
+}
+
+.workflow-list li::marker {
+    color: #93c5fd;
+    font-weight: 800;
+}
+
+.workflow-list strong,
+.workflow-list span {
+    display: block;
+}
+
+.workflow-list strong {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.workflow-list span {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .dashboard-container {
+        width: calc(100% - 24px);
+        padding-top: 22px;
+    }
+
+    .dashboard-card {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .dashboard-grid {
+        gap: 0;
+    }
+
+    .pipeline-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workflow-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+}
+</style>
 {% endblock %}
