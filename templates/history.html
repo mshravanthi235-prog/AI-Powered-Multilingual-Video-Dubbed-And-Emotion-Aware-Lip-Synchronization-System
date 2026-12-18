@@ -1,41 +1,216 @@
 {% extends "base.html" %}
+
 {% block title %}History{% endblock %}
+
 {% block content %}
+
 <div class="container">
-    <p class="tag">YOUR PROJECT HISTORY</p>
-    <h1>Processing History</h1>
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <p class="tag">YOUR PROJECT HISTORY</p>
+
+            <h1>Processing History</h1>
+
+            <p>
+                View your previous AI video dubbing and lip-sync jobs.
+            </p>
+
+        </div>
+
+    </div>
+
 
     {% if rows %}
-    <div class="table-wrap">
+
+    <!-- ================= HISTORY TABLE ================= -->
+
+    <div class="card table-wrap">
+
         <table>
+
             <thead>
+
                 <tr>
+
                     <th>Video</th>
                     <th>Language</th>
                     <th>Status</th>
                     <th>Date</th>
                     <th>Output</th>
+
                 </tr>
+
             </thead>
+
+
             <tbody>
+
             {% for row in rows %}
+
                 <tr>
-                    <td>{{ row.original_file }}</td>
-                    <td>{{ row.target_language }}</td>
-                    <td>{{ row.status }}</td>
-                    <td>{{ row.created_at[:19].replace('T', ' ') }}</td>
+
+                    <!-- VIDEO -->
+
                     <td>
-                        {% if row.output_file %}
-                        <a href="{{ url_for('output_file', filename=row.output_file) }}" target="_blank">View</a>
-                        {% else %}-{% endif %}
+
+                        {% if row.status == "Processing" %}
+
+                            <a
+                                href="{{ url_for('dashboard') }}"
+                                class="processing-video-link"
+                            >
+                                🔄 {{ row.original_file }}
+                            </a>
+
+                        {% else %}
+
+                            🎥 {{ row.original_file }}
+
+                        {% endif %}
+
                     </td>
+
+
+                    <!-- LANGUAGE -->
+
+                    <td>
+                        {{ row.target_language }}
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if row.status == "Processing" %}
+
+                            <a
+                                href="{{ url_for('dashboard') }}"
+                                class="status-processing"
+                            >
+                                🔄 Processing
+                            </a>
+
+                        {% elif row.status == "Completed" %}
+
+                            <span class="status-completed">
+                                ✓ Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-failed">
+                                ✕ Failed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- DATE -->
+
+                    <td>
+                        {{ row.created_at[:19].replace('T', ' ') }}
+                    </td>
+
+
+                    <!-- OUTPUT -->
+
+                    <td>
+
+                        {% if row.output_file %}
+
+                            <a
+                                href="{{ url_for('output_file', filename=row.output_file) }}"
+                                target="_blank"
+                            >
+                                ▶ View
+                            </a>
+
+                        {% elif row.status == "Processing" %}
+
+                            <a
+                                href="{{ url_for('dashboard') }}"
+                                class="processing-link"
+                            >
+                                View Processing
+                            </a>
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
                 </tr>
+
             {% endfor %}
+
             </tbody>
+
         </table>
+
     </div>
+
+
+    <!-- ================= PROCESSING MESSAGE ================= -->
+
+    {% for row in rows %}
+
+        {% if row.status == "Processing" %}
+
+            <div class="processing-history-card">
+
+                <div class="processing-history-icon">
+                    🔄
+                </div>
+
+                <div>
+
+                    <strong>
+                        Video is currently being processed
+                    </strong>
+
+                    <p>
+                        {{ row.original_file }}
+                    </p>
+
+                    <span>
+                        Click the video or processing status above
+                        to return to the dashboard.
+                    </span>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+
     {% else %}
-        <div class="card"><p>No processing history yet.</p></div>
+
+        <!-- ================= EMPTY HISTORY ================= -->
+
+        <div class="card">
+
+            <p>
+                No processing history yet.
+            </p>
+
+        </div>
+
     {% endif %}
+
 </div>
+
 {% endblock %}
