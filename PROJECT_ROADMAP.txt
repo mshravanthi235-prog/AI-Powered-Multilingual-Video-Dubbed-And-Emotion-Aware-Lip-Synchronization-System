@@ -1,0 +1,55 @@
+PROJECT ROADMAP - FOLLOW THIS ORDER
+
+PHASE 1 - BASIC WEBSITE
+[ ] Install Python
+[ ] Create virtual environment
+[ ] Install Flask
+[ ] Run app.py
+[ ] Test Sign Up
+[ ] Test Login/Logout
+[ ] Test Dashboard
+[ ] Test History page
+
+PHASE 2 - VIDEO
+[ ] Install FFmpeg
+[ ] Test video upload
+[ ] Extract audio from video
+
+PHASE 3 - SPEECH
+[ ] Integrate Whisper
+[ ] Display transcript
+[ ] Detect original language
+
+PHASE 4 - TRANSLATION
+[ ] Integrate multilingual translation
+[ ] Test English -> Hindi/Kannada/Telugu/etc.
+
+PHASE 5 - EMOTION
+[ ] Integrate emotion model
+[ ] Test happy/sad/angry/neutral examples
+
+PHASE 6 - VOICE
+[ ] Integrate multilingual TTS
+[ ] Connect detected emotion to voice generation
+
+PHASE 7 - LIP SYNC
+[ ] Select a suitable lip-sync model
+[ ] Install its dependencies
+[ ] Run it from backend/lip_sync.py
+[ ] Ensure NO external website is opened
+
+PHASE 8 - FINAL WEBSITE
+[ ] Processing status
+[ ] Final video player
+[ ] Download button
+[ ] History records
+[ ] Error handling
+[ ] UI polishing
+
+PHASE 9 - VIVA
+[ ] Architecture diagram
+[ ] Module explanation
+[ ] Advantages
+[ ] Limitations
+[ ] Future scope
+[ ] Common viva questions

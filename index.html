@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}AI Video Dubbing System{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="tag">AI-POWERED VIDEO PROCESSING</p>
+        <h1>Multilingual Video Dubbing & Emotion-Aware Lip Synchronization</h1>
+        <p>Upload a video, choose a target language, and generate a dubbed video with emotion-aware speech and synchronized lip movements.</p>
+        <div class="buttons">
+            <a class="btn" href="{{ url_for('signup') }}">Get Started</a>
+            <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

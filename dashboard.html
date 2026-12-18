@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div>
+            <p class="tag">DASHBOARD</p>
+            <h1>Welcome, {{ name }} 👋</h1>
+            <p>Upload your video and create a multilingual dubbed version.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <form action="{{ url_for('process') }}" method="POST" enctype="multipart/form-data" id="processForm">
+            <label>Upload Video</label>
+            <input type="file" name="video" accept="video/*" required>
+
+            <label>Target Language</label>
+            <select name="language" required>
+                <option value="Hindi">Hindi</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Tamil">Tamil</option>
+                <option value="English">English</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+            </select>
+
+            <button class="btn" type="submit" id="processButton">Start Dubbing</button>
+        </form>
+    </div>
+
+    <div class="pipeline">
+        <h2>AI Processing Pipeline</h2>
+        <div class="pipeline-grid">
+            <div>🎥<b>Video Upload</b><span>Input video</span></div>
+            <div>🗣️<b>Speech-to-Text</b><span>Extract speech</span></div>
+            <div>🌐<b>Translation</b><span>Target language</span></div>
+            <div>😊<b>Emotion</b><span>Detect emotion</span></div>
+            <div>🔊<b>Voice</b><span>Generate speech</span></div>
+            <div>👄<b>Lip Sync</b><span>Synchronize video</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

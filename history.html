@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="container">
+    <p class="tag">YOUR PROJECT HISTORY</p>
+    <h1>Processing History</h1>
+
+    {% if rows %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Video</th>
+                    <th>Language</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Output</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row.original_file }}</td>
+                    <td>{{ row.target_language }}</td>
+                    <td>{{ row.status }}</td>
+                    <td>{{ row.created_at[:19].replace('T', ' ') }}</td>
+                    <td>
+                        {% if row.output_file %}
+                        <a href="{{ url_for('output_file', filename=row.output_file) }}" target="_blank">View</a>
+                        {% else %}-{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="card"><p>No processing history yet.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

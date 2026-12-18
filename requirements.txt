@@ -1,0 +1,11 @@
+Flask>=3.0
+Werkzeug>=3.0
+# AI dependencies will be added after the basic website is tested.
+# Planned:
+# openai-whisper
+# torch
+# transformers
+# sentencepiece
+# ffmpeg-python
+# edge-tts / another multilingual TTS engine
+# chosen lip-sync model dependencies

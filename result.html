@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="result-card">
+        <p class="tag">PROCESSING COMPLETED</p>
+        <h1>Your Dubbed Video</h1>
+
+        <div class="result-info">
+            <p><strong>Target Language:</strong> {{ language }}</p>
+            <p><strong>Detected Emotion:</strong> {{ result.emotion }}</p>
+            <p><strong>Translated Text:</strong> {{ result.translated_text }}</p>
+        </div>
+
+        <video controls class="video-player">
+            <source src="{{ url_for('output_file', filename=output_file) }}">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="btn" href="{{ url_for('output_file', filename=output_file) }}" download>
+            Download Final Video
+        </a>
+        <a class="btn secondary" href="{{ url_for('dashboard') }}">Process Another Video</a>
+    </div>
+</div>
+{% endblock %}
