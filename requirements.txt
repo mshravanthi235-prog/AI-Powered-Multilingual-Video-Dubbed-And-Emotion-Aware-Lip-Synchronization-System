@@ -10,3 +10,5 @@ Werkzeug>=3.0
 # edge-tts / another multilingual TTS engine
 # chosen lip-sync model dependencies
 gunicorn
+openai-whisper
+edge-tts==7.3.1
