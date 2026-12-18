@@ -2,7 +2,7 @@ import whisper
 
 
 # Load Whisper model once when the application starts
-model = whisper.load_model("base")
+model = whisper.load_model("tiny")
 
 
 def transcribe_audio(video_path):
